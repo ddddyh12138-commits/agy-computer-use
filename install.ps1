@@ -7,6 +7,7 @@
 param(
     [string]$SkillDir = "$env:USERPROFILE\.gemini\config\skills\open-computer-use",
     [string]$FlexSimSkillDir = "$env:USERPROFILE\.gemini\config\skills\flexsim-automation",
+    [string]$FlexSimWorkflowSkillDir = "$env:USERPROFILE\.gemini\config\skills\flexsim-cua-workflow",
     [string]$McpConfigPath = "$env:USERPROFILE\.gemini\config\mcp_config.json",
     [switch]$SkipNpmInstall,
     [switch]$SkipMcpConfig,
@@ -47,6 +48,13 @@ if (-not $SkipFlexSimSkill) {
         Copy-Item "$flexSrc\SKILL.md" "$FlexSimSkillDir\SKILL.md" -Force
         Copy-Item "$flexSrc\scripts\*" "$FlexSimSkillDir\scripts\" -Force
         Write-Host "Installed flexsim-automation skill to: $FlexSimSkillDir" -ForegroundColor Green
+    }
+
+    $flexWorkflowSrc = Join-Path $RepoRoot "skills\flexsim-cua-workflow"
+    if (Test-Path $flexWorkflowSrc) {
+        New-Item -ItemType Directory -Force -Path $FlexSimWorkflowSkillDir | Out-Null
+        Copy-Item "$flexWorkflowSrc\SKILL.md" "$FlexSimWorkflowSkillDir\SKILL.md" -Force
+        Write-Host "Installed flexsim-cua-workflow skill to: $FlexSimWorkflowSkillDir" -ForegroundColor Green
     }
 }
 

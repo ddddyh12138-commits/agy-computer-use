@@ -25,9 +25,9 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\antigravity\s
 
 安装脚本 `install.ps1` 会自动完成以下 4 件事：
 1. **安装底层执行器**：检测本机是否已安装 `agent-desktop` CLI（`vercel-labs/agent-desktop`），若未安装则自动运行 `npm install -g agent-desktop`（需本机有 Node.js >= 18）。
-2. **部署双技能与工具链**：
+2. **部署三套技能与工具链**：
    - 将通用桌面技能 `open-computer-use` 部署至 `%USERPROFILE%\.gemini\config\skills\open-computer-use`；
-   - 将 FlexSim 专属技能 `flexsim-automation` 及双通道脚本部署至 `%USERPROFILE%\.gemini\config\skills\flexsim-automation`（可加 `-SkipFlexSimSkill` 跳过）。
+   - 将 FlexSim 专属技能 `flexsim-automation`（双通道脚本）与 `flexsim-cua-workflow`（长程建模实战工作流与防坑手册）部署至 `%USERPROFILE%\.gemini\config\skills\`（可加 `-SkipFlexSimSkill` 跳过）。
 3. **注册 MCP Server**：自动在 `%USERPROFILE%\.gemini\config\mcp_config.json` 中安全合并写入 `agent-desktop`（`agent-desktop mcp --headed`），不覆盖你已有的其他 MCP 配置。
 4. **运行全链路自检**：自动调用 `agent-desktop status` 并校验全部 PowerShell 与 Python 脚本语法，输出 `READY_TO_USE` 即代表就绪。
 
@@ -73,13 +73,15 @@ agy-computer-use/
 │   ├── parse_uia.ps1                          # UTF-8 UIA 树过滤与 Batch JSON 生成器
 │   └── verify_diff.ps1                        # LockBits 像素差分与局部变化自动裁剪器
 ├── skills/
-│   └── flexsim-automation/                    # FlexSim 2022 专属自动化技能包
-│       ├── SKILL.md                           # FlexSim 三层双通道路由与黄金闭环 SOP
-│       └── scripts/
-│           ├── flexsim_env_probe.ps1          # 安装路径、进程、MCP 与授权通道探测
-│           ├── flexsim_fsx_inspector.py       # .fsx XML 模型拓扑与隔离性审计器
-│           ├── flexsim_script_runner.py       # 完整版 FlexScript CLI 自动化封装
-│           └── flexsim_gui_helper.ps1         # FlexSim 批处理配方生成器与 .fsm 落盘校验
+│   ├── flexsim-automation/                    # FlexSim 2022 专属自动化技能包
+│   │   ├── SKILL.md                           # FlexSim 三层双通道路由与黄金闭环 SOP
+│   │   └── scripts/
+│   │       ├── flexsim_env_probe.ps1          # 安装路径、进程、MCP 与授权通道探测
+│   │       ├── flexsim_fsx_inspector.py       # .fsx XML 模型拓扑与隔离性审计器
+│   │       ├── flexsim_script_runner.py       # 完整版 FlexScript CLI 自动化封装
+│   │       └── flexsim_gui_helper.ps1         # FlexSim 批处理配方生成器与 .fsm 落盘校验
+│   └── flexsim-cua-workflow/                  # FlexSim 2022 桌面自动化闭环工作流与防坑手册
+│       └── SKILL.md                           # 批处理、像素精测、浮窗粘贴与工艺流程吸附规范
 ├── docs/
 │   └── flexsim-best-practices.md              # Antigravity 四层路由与 FlexSim 最佳实践指南
 ├── LICENSE                                    # MIT License

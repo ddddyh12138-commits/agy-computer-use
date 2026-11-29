@@ -25,9 +25,9 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\.gemini\antigravity\s
 
 What `install.ps1` does automatically:
 1. **Installs Core Executor**: Checks for `agent-desktop` CLI (`vercel-labs/agent-desktop`) and installs it globally via `npm install -g agent-desktop` if missing (requires Node.js >= 18).
-2. **Deploys Dual Skills & Toolkits**:
+2. **Deploys Skills & Toolkits**:
    - Installs `open-computer-use` to `%USERPROFILE%\.gemini\config\skills\open-computer-use`;
-   - Installs `flexsim-automation` and its dual-channel scripts to `%USERPROFILE%\.gemini\config\skills\flexsim-automation` (pass `-SkipFlexSimSkill` to opt out).
+   - Installs `flexsim-automation` (dual-channel scripts) and `flexsim-cua-workflow` (end-to-end FlexSim desktop workflow & pitfall playbook) under `%USERPROFILE%\.gemini\config\skills\` (pass `-SkipFlexSimSkill` to opt out).
 3. **Registers MCP Server**: Safely merges `agent-desktop` (`agent-desktop mcp --headed`) into `%USERPROFILE%\.gemini\config\mcp_config.json` without overwriting existing MCP entries.
 4. **Runs End-to-End Self-Check**: Verifies `agent-desktop status` plus PowerShell & Python syntax across all scripts, printing `READY_TO_USE` when ready.
 
@@ -73,13 +73,15 @@ agy-computer-use/
 │   ├── parse_uia.ps1                          # UTF-8 UIA filter & batch-click JSON generator
 │   └── verify_diff.ps1                        # LockBits pixel diff & diff-bbox auto-cropper
 ├── skills/
-│   └── flexsim-automation/                    # Dedicated FlexSim 2022 automation skill
-│       ├── SKILL.md                           # FlexSim dual-channel routing & closed-loop SOP
-│       └── scripts/
-│           ├── flexsim_env_probe.ps1          # Install, process, MCP & license-mode probe
-│           ├── flexsim_fsx_inspector.py       # .fsx XML topology & isolation auditor
-│           ├── flexsim_script_runner.py       # Licensed FlexScript CLI wrapper
-│           └── flexsim_gui_helper.ps1         # FlexSim batch recipe generator & .fsm disk verifier
+│   ├── flexsim-automation/                    # Dedicated FlexSim 2022 automation skill
+│   │   ├── SKILL.md                           # FlexSim dual-channel routing & closed-loop SOP
+│   │   └── scripts/
+│   │       ├── flexsim_env_probe.ps1          # Install, process, MCP & license-mode probe
+│   │       ├── flexsim_fsx_inspector.py       # .fsx XML topology & isolation auditor
+│   │       ├── flexsim_script_runner.py       # Licensed FlexScript CLI wrapper
+│   │       └── flexsim_gui_helper.ps1         # FlexSim batch recipe generator & .fsm disk verifier
+│   └── flexsim-cua-workflow/                  # FlexSim 2022 desktop automation workflow & pitfall playbook
+│       └── SKILL.md                           # Batching, pixel probing, floating editor paste & Process Flow snapping
 ├── docs/
 │   └── flexsim-best-practices.md              # Antigravity 4-layer routing & FlexSim best practices
 ├── LICENSE                                    # MIT License
